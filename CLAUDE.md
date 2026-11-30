@@ -24,6 +24,10 @@ Options in the top-level `Makefile` (`FRONTENDS`, `DEBUG`, `SHARED`, `OMP`, `FPE
 
 Build mechanics: all compilation happens in `build/`. `.fypp` sources are found via `vpath` across `src/*`, preprocessed with fypp (from the MESA SDK's Python) into `build/*.f90`, then compiled with gfortran `-std=f2018`. Dependencies are generated automatically (`fypp_deps`, `makedepf08.awk`). **Adding a new source file requires adding it to the relevant `*_SRCS` list in `build/Makefile`** (and a new directory to `SRC_DIRS` in the top-level `Makefile`). `src/amp/` is built separately by its own legacy `Makefile.f77` (MPI), not by the main build.
 
+## Releases
+
+The release procedure is in `MAINTENANCE.md`. EM's own version is recorded only in `src/pkgconfig/em.pc` (`X.Y` for a release; `X.Y+dev` after it, meaning development beyond X.Y); `scripts/fix_copyrights.sh` updates the copyright years.
+
 ## Testing
 
 There is no unit test suite. The two frontends serve as end-to-end checks (both run full MESA+GYRE evolutions, so they are slow):
