@@ -93,7 +93,7 @@ contains
 
             ! (Possibly) write out the frequencies and residual contribution
 
-            if (verbose_) print *, l, i, fr_cor(l)%n_pg(i), fr_obs(l)%nu(i), fr_obs(l)%dnu(i), &
+            if (verbose_) print *, l, fr_cor(l)%n_pg(i), fr_obs(l)%nu(i), fr_obs(l)%dnu(i), &
                fr_cor(l)%nu(i), resid
 
          end do
